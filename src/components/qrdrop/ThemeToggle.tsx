@@ -23,7 +23,13 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle color theme" className="rounded-full">
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label="Toggle color theme"
+      className="rounded-full"
+    >
       {theme === "dark" ? <Sun /> : <Moon />}
     </Button>
   );

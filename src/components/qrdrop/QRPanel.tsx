@@ -37,7 +37,12 @@ export function QRPanel({ url }: { url: string }) {
       <div className="flex w-full items-center gap-2 rounded-lg border bg-card p-1.5 pl-3">
         <Link2 className="size-4 shrink-0 text-muted-foreground" />
         <code className="min-w-0 flex-1 truncate font-mono text-xs">{short}</code>
-        <Button size="sm" variant={copied ? "secondary" : "default"} onClick={copy} className="shrink-0">
+        <Button
+          size="sm"
+          variant={copied ? "secondary" : "default"}
+          onClick={copy}
+          className="shrink-0"
+        >
           {copied ? <Check /> : <Copy />}
           {copied ? "Copied" : "Copy"}
         </Button>

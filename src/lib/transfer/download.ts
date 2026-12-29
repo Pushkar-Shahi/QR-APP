@@ -33,7 +33,9 @@ declare global {
       suggestedName?: string;
       types?: { description?: string; accept: Record<string, string[]> }[];
     }) => Promise<FileSystemFileHandle>;
-    showDirectoryPicker?: (opts?: { mode?: "read" | "readwrite" }) => Promise<FileSystemDirectoryHandle>;
+    showDirectoryPicker?: (opts?: {
+      mode?: "read" | "readwrite";
+    }) => Promise<FileSystemDirectoryHandle>;
   }
 }
 
@@ -65,7 +67,10 @@ const FLUSH_SIZE = 1024 * 1024;
 class BufferedSink implements FileSink {
   private parts: Uint8Array[] = [];
   private size = 0;
-  constructor(private flushFn: (data: Uint8Array) => Promise<void>, private closeFn: () => Promise<void>) {}
+  constructor(
+    private flushFn: (data: Uint8Array) => Promise<void>,
+    private closeFn: () => Promise<void>,
+  ) {}
 
   async write(data: Uint8Array) {
     this.parts.push(data.slice());
@@ -125,7 +130,13 @@ async function fsaSingleFactory(meta: FileMeta): Promise<SinkFactory | null> {
         const sink = await writableSink(handle);
         return {
           sink,
-          finish: async () => ({ name: m.name, path: m.path, size: m.size, type: m.type, savedDirectly: true }),
+          finish: async () => ({
+            name: m.name,
+            path: m.path,
+            size: m.size,
+            type: m.type,
+            savedDirectly: true,
+          }),
         };
       },
     };
@@ -149,7 +160,13 @@ async function fsaDirectoryFactory(): Promise<SinkFactory | null> {
         const sink = await writableSink(handle);
         return {
           sink,
-          finish: async () => ({ name: m.name, path: m.path, size: m.size, type: m.type, savedDirectly: true }),
+          finish: async () => ({
+            name: m.name,
+            path: m.path,
+            size: m.size,
+            type: m.type,
+            savedDirectly: true,
+          }),
         };
       },
     };
@@ -199,7 +216,8 @@ export async function cleanupStaleOpfs() {
     const iter = (root as unknown as { keys(): AsyncIterable<string> }).keys?.();
     if (!iter) return;
     for await (const name of iter) {
-      if (name.startsWith("qrdrop-")) await root.removeEntry(name, { recursive: true }).catch(() => {});
+      if (name.startsWith("qrdrop-"))
+        await root.removeEntry(name, { recursive: true }).catch(() => {});
     }
   } catch {
     /* ignore */
@@ -241,8 +259,12 @@ function blobFactory(): SinkFactory {
  * Pick the best available save strategy. MUST be called from a user gesture
  * (the Accept click) so the native pickers are allowed to open.
  */
-export async function chooseSinkFactory(files: FileMeta[], sessionId: string): Promise<SinkFactory> {
-  const fsa = files.length === 1 && files[0] ? await fsaSingleFactory(files[0]) : await fsaDirectoryFactory();
+export async function chooseSinkFactory(
+  files: FileMeta[],
+  sessionId: string,
+): Promise<SinkFactory> {
+  const fsa =
+    files.length === 1 && files[0] ? await fsaSingleFactory(files[0]) : await fsaDirectoryFactory();
   if (fsa) return fsa;
   const opfs = await opfsFactory(sessionId);
   if (opfs) return opfs;

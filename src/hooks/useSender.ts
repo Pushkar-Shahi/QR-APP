@@ -3,10 +3,21 @@ import { useServerFn } from "@tanstack/react-start";
 import { getIceServers } from "@/lib/ice.functions";
 import { getDeviceLabel } from "@/lib/transfer/files";
 import { emptyProgress, SpeedMeter, type TransferProgressState } from "@/lib/transfer/metrics";
-import { buildMeta, generateSessionId, type SelectedFile, type TransferMeta } from "@/lib/transfer/protocol";
+import {
+  buildMeta,
+  generateSessionId,
+  type SelectedFile,
+  type TransferMeta,
+} from "@/lib/transfer/protocol";
 import { sendFiles, TransferAborted } from "@/lib/transfer/sender";
 import { createSignaling, type Signaling, type SignalMessage } from "@/lib/transfer/signaling";
-import { configureChannel, createPeerConnection, DEFAULT_ICE_SERVERS, IceQueue, waitForChannelOpen } from "@/lib/transfer/webrtc";
+import {
+  configureChannel,
+  createPeerConnection,
+  DEFAULT_ICE_SERVERS,
+  IceQueue,
+  waitForChannelOpen,
+} from "@/lib/transfer/webrtc";
 
 export type SenderStatus =
   | "idle"
@@ -125,7 +136,11 @@ export function useSender() {
         onIceCandidate: (candidate) => void signaling.send({ type: "ice", candidate }),
         onConnectionState: (s) => {
           if (s === "failed") {
-            patch({ status: "error", error: "Peer connection failed. Both devices may be behind strict firewalls (a TURN relay is required)." });
+            patch({
+              status: "error",
+              error:
+                "Peer connection failed. Both devices may be behind strict firewalls (a TURN relay is required).",
+            });
             teardown();
           }
         },
@@ -211,7 +226,14 @@ export function useSender() {
       filesRef.current = files;
       metaRef.current = meta;
       const url = `${window.location.origin}/r/${sessionId}`;
-      setState({ ...initial, status: "preparing", sessionId, url, meta, progress: emptyProgress(meta.totalBytes, files.length) });
+      setState({
+        ...initial,
+        status: "preparing",
+        sessionId,
+        url,
+        meta,
+        progress: emptyProgress(meta.totalBytes, files.length),
+      });
 
       const signaling = createSignaling(sessionId, "sender");
       signalingRef.current = signaling;
@@ -225,7 +247,11 @@ export function useSender() {
             }
             receiverRef.current = msg.peerId;
             void signaling.send({ type: "meta", meta, peerId: msg.peerId });
-            setState((s) => (s.status === "waiting" || s.status === "preparing" ? { ...s, status: "receiver-joined" } : s));
+            setState((s) =>
+              s.status === "waiting" || s.status === "preparing"
+                ? { ...s, status: "receiver-joined" }
+                : s,
+            );
             break;
           }
           case "accept":
@@ -249,7 +275,10 @@ export function useSender() {
         await signaling.ready;
         patch({ status: "waiting" });
       } catch (err) {
-        patch({ status: "error", error: `Could not open a signaling channel: ${(err as Error).message}` });
+        patch({
+          status: "error",
+          error: `Could not open a signaling channel: ${(err as Error).message}`,
+        });
       }
     },
     [beginTransfer, patch, teardown],
