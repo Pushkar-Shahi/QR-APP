@@ -1,5 +1,15 @@
 import { memo } from "react";
-import { File, FileArchive, FileAudio, FileCode, FileImage, FileText, FileVideo, Folder, X } from "lucide-react";
+import {
+  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileImage,
+  FileText,
+  FileVideo,
+  Folder,
+  X,
+} from "lucide-react";
 import { formatBytes } from "@/lib/transfer/metrics";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +44,9 @@ export const FileList = memo(function FileList({
   className?: string | undefined;
 }) {
   return (
-    <ul className={cn("divide-y divide-border overflow-hidden rounded-lg border bg-card", className)}>
+    <ul
+      className={cn("divide-y divide-border overflow-hidden rounded-lg border bg-card", className)}
+    >
       {files.map((f, i) => {
         const Icon = iconFor(f.type, f.name);
         const folder = f.path.includes("/") ? f.path.slice(0, f.path.lastIndexOf("/")) : null;
@@ -49,7 +61,9 @@ export const FileList = memo(function FileList({
               done && "text-muted-foreground",
             )}
           >
-            <Icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} />
+            <Icon
+              className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")}
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{f.name}</p>
               {folder && (
@@ -58,7 +72,9 @@ export const FileList = memo(function FileList({
                 </p>
               )}
             </div>
-            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{formatBytes(f.size)}</span>
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+              {formatBytes(f.size)}
+            </span>
             {onRemove && (
               <button
                 type="button"

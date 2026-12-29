@@ -9,7 +9,8 @@ export function QRScanner({ onResult }: { onResult: (text: string) => void }) {
   const handled = useRef(false);
 
   useEffect(() => {
-    let scanner: { start: () => Promise<void>; stop: () => void; destroy: () => void } | null = null;
+    let scanner: { start: () => Promise<void>; stop: () => void; destroy: () => void } | null =
+      null;
     let cancelled = false;
 
     (async () => {
@@ -54,7 +55,12 @@ export function QRScanner({ onResult }: { onResult: (text: string) => void }) {
   return (
     <div className="mx-auto w-full max-w-full overflow-hidden">
       <div className="relative mx-auto aspect-square w-full max-w-full max-h-[60vh] overflow-hidden rounded-2xl border bg-foreground/90 sm:aspect-[4/3]">
-        <video ref={videoRef} className="absolute inset-0 size-full max-w-full max-h-full object-cover" muted playsInline />
+        <video
+          ref={videoRef}
+          className="absolute inset-0 size-full max-w-full max-h-full object-cover"
+          muted
+          playsInline
+        />
         {state === "scanning" && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
             <div className="relative size-[62%] rounded-lg border-2 border-primary/70">
@@ -65,14 +71,22 @@ export function QRScanner({ onResult }: { onResult: (text: string) => void }) {
         {state !== "scanning" && (
           <div className="absolute inset-0 grid place-items-center bg-card/95 p-6 text-center">
             <div className="space-y-2">
-              {state === "starting" ? <Camera className="mx-auto size-7 animate-pulse text-primary" /> : <CameraOff className="mx-auto size-7 text-muted-foreground" />}
+              {state === "starting" ? (
+                <Camera className="mx-auto size-7 animate-pulse text-primary" />
+              ) : (
+                <CameraOff className="mx-auto size-7 text-muted-foreground" />
+              )}
               <p className="text-sm font-medium">
                 {state === "starting" && "Starting camera…"}
                 {state === "no-camera" && "No camera found on this device."}
                 {state === "denied" && "Camera access was blocked."}
                 {state === "error" && "Couldn't start the camera."}
               </p>
-              {state !== "starting" && <p className="text-xs text-muted-foreground">Paste the transfer link below instead.</p>}
+              {state !== "starting" && (
+                <p className="text-xs text-muted-foreground">
+                  Paste the transfer link below instead.
+                </p>
+              )}
             </div>
           </div>
         )}

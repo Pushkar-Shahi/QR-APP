@@ -14,7 +14,9 @@ interface EntryLike {
   name: string;
   fullPath: string;
   file?: (cb: (f: File) => void, err?: (e: unknown) => void) => void;
-  createReader?: () => { readEntries: (cb: (e: EntryLike[]) => void, err?: (e: unknown) => void) => void };
+  createReader?: () => {
+    readEntries: (cb: (e: EntryLike[]) => void, err?: (e: unknown) => void) => void;
+  };
 }
 
 async function walkEntry(entry: EntryLike, prefix: string, out: SelectedFile[]) {
@@ -37,7 +39,11 @@ async function walkEntry(entry: EntryLike, prefix: string, out: SelectedFile[]) 
 export async function fromDataTransfer(dt: DataTransfer): Promise<SelectedFile[]> {
   const items = Array.from(dt.items ?? []);
   const entries = items
-    .map((it) => (it as unknown as { webkitGetAsEntry?: () => EntryLike | null }).webkitGetAsEntry?.() ?? null)
+    .map(
+      (it) =>
+        (it as unknown as { webkitGetAsEntry?: () => EntryLike | null }).webkitGetAsEntry?.() ??
+        null,
+    )
     .filter((e): e is EntryLike => e != null);
 
   if (entries.length === 0) return fromFileList(dt.files);

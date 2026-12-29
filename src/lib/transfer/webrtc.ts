@@ -18,7 +18,8 @@ export function createPeerConnection(iceServers: RTCIceServer[], handlers: PeerH
     console.debug(`[qrdrop] connection ${pc.connectionState}`);
     handlers.onConnectionState(pc.connectionState);
   };
-  pc.onicegatheringstatechange = () => console.debug(`[qrdrop] ice-gathering ${pc.iceGatheringState}`);
+  pc.onicegatheringstatechange = () =>
+    console.debug(`[qrdrop] ice-gathering ${pc.iceGatheringState}`);
   if (handlers.onDataChannel) {
     pc.ondatachannel = (e) => handlers.onDataChannel?.(e.channel);
   }

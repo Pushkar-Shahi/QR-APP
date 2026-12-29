@@ -1,12 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getIceServers } from "@/lib/ice.functions";
-import { chooseSinkFactory, cleanupStaleOpfs, type SavedFile, type SaveTier, type SinkFactory } from "@/lib/transfer/download";
+import {
+  chooseSinkFactory,
+  cleanupStaleOpfs,
+  type SavedFile,
+  type SaveTier,
+  type SinkFactory,
+} from "@/lib/transfer/download";
 import { emptyProgress, SpeedMeter, type TransferProgressState } from "@/lib/transfer/metrics";
 import { generateSessionId, type TransferMeta } from "@/lib/transfer/protocol";
 import { receiveFiles } from "@/lib/transfer/receiver";
 import { createSignaling, type Signaling } from "@/lib/transfer/signaling";
-import { configureChannel, createPeerConnection, DEFAULT_ICE_SERVERS, IceQueue } from "@/lib/transfer/webrtc";
+import {
+  configureChannel,
+  createPeerConnection,
+  DEFAULT_ICE_SERVERS,
+  IceQueue,
+} from "@/lib/transfer/webrtc";
 
 export type ReceiverStatus =
   | "joining"
@@ -97,7 +108,12 @@ export function useReceiver(sessionId: string) {
           metaRef.current = msg.meta;
           setState((s) =>
             s.status === "joining" || s.status === "not-found"
-              ? { ...s, status: "offer", meta: msg.meta, progress: emptyProgress(msg.meta.totalBytes, msg.meta.files.length) }
+              ? {
+                  ...s,
+                  status: "offer",
+                  meta: msg.meta,
+                  progress: emptyProgress(msg.meta.totalBytes, msg.meta.files.length),
+                }
               : s,
           );
           break;
@@ -141,7 +157,11 @@ export function useReceiver(sessionId: string) {
         }, HELLO_TIMEOUT_MS);
       })
       .catch((err: Error) => {
-        if (!cancelled) patch({ status: "error", error: `Could not reach the signaling channel: ${err.message}` });
+        if (!cancelled)
+          patch({
+            status: "error",
+            error: `Could not reach the signaling channel: ${err.message}`,
+          });
       });
 
     return () => {
@@ -165,7 +185,10 @@ export function useReceiver(sessionId: string) {
     try {
       factory = await chooseSinkFactory(meta.files, sessionId);
     } catch (err) {
-      patch({ status: "error", error: `Could not prepare a place to save files: ${(err as Error).message}` });
+      patch({
+        status: "error",
+        error: `Could not prepare a place to save files: ${(err as Error).message}`,
+      });
       return;
     }
     factoryRef.current = factory;
@@ -185,7 +208,11 @@ export function useReceiver(sessionId: string) {
       onIceCandidate: (candidate) => void signaling.send({ type: "ice", candidate }),
       onConnectionState: (s) => {
         if (s === "failed") {
-          patch({ status: "error", error: "Peer connection failed. Both devices may be behind strict firewalls (a TURN relay is required)." });
+          patch({
+            status: "error",
+            error:
+              "Peer connection failed. Both devices may be behind strict firewalls (a TURN relay is required).",
+          });
           stopLoop();
         }
       },

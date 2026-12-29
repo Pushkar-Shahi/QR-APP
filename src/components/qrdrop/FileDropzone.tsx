@@ -42,7 +42,9 @@ export function FileDropzone({ onReady }: { onReady: (files: SelectedFile[]) => 
         onDrop={onDrop}
         className={cn(
           "relative flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 text-center transition-colors",
-          dragging ? "border-primary bg-primary/5" : "border-border bg-card/60 hover:border-primary/50",
+          dragging
+            ? "border-primary bg-primary/5"
+            : "border-border bg-card/60 hover:border-primary/50",
         )}
       >
         <div className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary">
@@ -50,7 +52,9 @@ export function FileDropzone({ onReady }: { onReady: (files: SelectedFile[]) => 
         </div>
         <div>
           <p className="font-display text-lg font-semibold">Drop files or folders here</p>
-          <p className="mt-1 text-sm text-muted-foreground">Any size. Nothing is uploaded to a server.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Any size. Nothing is uploaded to a server.
+          </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2 pt-1">
           <Button type="button" variant="outline" onClick={() => fileInput.current?.click()}>
@@ -93,13 +97,22 @@ export function FileDropzone({ onReady }: { onReady: (files: SelectedFile[]) => 
               {files.length} {files.length === 1 ? "file" : "files"}
               <span className="text-muted-foreground"> · {formatBytes(total)}</span>
             </span>
-            <button type="button" onClick={() => setFiles([])} className="text-xs text-muted-foreground underline-offset-4 hover:underline">
+            <button
+              type="button"
+              onClick={() => setFiles([])}
+              className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+            >
               Clear all
             </button>
           </div>
           <FileList
             className="max-h-64 overflow-y-auto"
-            files={files.map((f) => ({ name: f.file.name, path: f.path, size: f.file.size, type: f.file.type }))}
+            files={files.map((f) => ({
+              name: f.file.name,
+              path: f.path,
+              size: f.file.size,
+              type: f.file.type,
+            }))}
             onRemove={(i) => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
           />
           <Button size="lg" className="w-full font-semibold" onClick={() => onReady(files)}>

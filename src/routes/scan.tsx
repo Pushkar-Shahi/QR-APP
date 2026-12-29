@@ -7,7 +7,8 @@ import { QRScanner } from "@/components/qrdrop/QRScanner";
 import { isValidSessionId } from "@/lib/transfer/protocol";
 
 const TITLE = "Scan to receive — QRDrop";
-const DESC = "Point your camera at a QRDrop code to receive files directly from another device, or paste the transfer link.";
+const DESC =
+  "Point your camera at a QRDrop code to receive files directly from another device, or paste the transfer link.";
 
 export const Route = createFileRoute("/scan")({
   head: () => ({
@@ -50,7 +51,9 @@ function ScanPage() {
     <div className="mx-auto w-full max-w-full max-w-md space-y-6 overflow-x-hidden">
       <div className="max-w-full">
         <h1 className="font-display text-3xl font-bold tracking-tight">Scan to receive</h1>
-        <p className="mt-1 max-w-full text-sm text-muted-foreground">Point the camera at the QR code on the sending device.</p>
+        <p className="mt-1 max-w-full text-sm text-muted-foreground">
+          Point the camera at the QR code on the sending device.
+        </p>
       </div>
 
       <QRScanner onResult={go} />
@@ -62,7 +65,10 @@ function ScanPage() {
         }}
         className="space-y-2"
       >
-        <label htmlFor="manual-link" className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+        <label
+          htmlFor="manual-link"
+          className="text-xs font-medium uppercase tracking-widest text-muted-foreground"
+        >
           Or paste the link / code
         </label>
         <div className="flex gap-2">

@@ -50,7 +50,8 @@ export class SpeedMeter {
     const now = performance.now();
     this.samples.push({ t: now, bytes: totalBytes });
     const cutoff = now - this.windowMs;
-    while (this.samples.length > 2 && (this.samples[0]?.t ?? Infinity) < cutoff) this.samples.shift();
+    while (this.samples.length > 2 && (this.samples[0]?.t ?? Infinity) < cutoff)
+      this.samples.shift();
   }
 
   get speed(): number {
