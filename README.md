@@ -1,12 +1,18 @@
 # QRDrop
 
-**Scan a QR code. Send the file. Nothing touches a server.**
+**Scan a QR code. Transfer files between browsers over WebRTC.**
 
 QRDrop is a browser-to-browser peer-to-peer file transfer app. One device picks files (or a whole
 folder), the other scans a QR code, and the bytes stream **directly between the two browsers** over a
-WebRTC DataChannel. No accounts, no uploads, no cloud storage, no file size ceiling.
+WebRTC DataChannel. No accounts or cloud file storage. Practical file size depends on the receiving browser, storage mode, and network. A TURN relay may carry encrypted packets when direct connectivity fails.
 
 ---
+
+## Quick demo
+
+Open the [deployed demo](https://qr-application.riseinspirethrive2008.workers.dev/) on two devices. Choose a small non-sensitive test file, scan the resulting QR code on the receiver, accept, and compare the saved file with the original. Keep both tabs open. If pairing fails, try the same Wi-Fi network or configure TURN. Deployment availability and transfer benchmarks are not asserted here.
+
+For local development see [Local development](#local-development); run `npm run lint` and `npm run build` to check the code.
 
 ## Table of contents
 
@@ -547,8 +553,7 @@ claim becomes visible: the bytes went peer to peer.
 
 **4:00 — Privacy and cost (45 s).**
 "The server saw about two kilobytes of connection metadata and stored none of it. There is no
-database row for this transfer. Serving this to a million users costs the same as serving it to
-one."
+database row for this transfer. Signaling and optional TURN relays still have operating costs."
 
 **4:45 — Honest limits (15 s).**
 Both devices stay open during the transfer, and about one connection in six on strict mobile
@@ -574,12 +579,12 @@ recording of a successful large transfer ready.
 
 ## Privacy summary
 
-- File contents never reach any server, in any tier, at any time.
+- File payloads are not uploaded to application storage. Direct connections carry data peer-to-peer; a configured TURN relay may forward encrypted packets.
 - Signaling carries only SDP, ICE candidates, a file manifest, and control words — held in memory,
   never written to a database.
 - Session ids are cryptographically random and exist only in the QR code and the two open tabs.
 - No accounts, no cookies for identity, no transfer history, nothing to delete afterwards.
-- 
+
 ---
 
 ## Deployment link
